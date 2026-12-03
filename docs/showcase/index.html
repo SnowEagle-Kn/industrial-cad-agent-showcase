@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Agent-engineered dual-entry industrial CAD. Explore the runnable Python governance and orchestration, five-seat blind review, revision gates, and private-core boundary.">
+<meta name="description" content="Agent-engineered dual-entry industrial CAD showcase (v0.3.0): closed-loop SYNTH-ADAPTER-PLATE-01 evidence across 7-state 3D concept rendering, 5-seat blind review, 128-vertex sensitivity, single-fault gates, and OCCT B-Rep drawings.">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'">
-<title>Industrial CAD Agent Showcase | Governance and Orchestration</title>
+<title>Industrial CAD Agent Showcase | Closed-Loop Effect Showcase (v0.3.0)</title>
 <style>
   :root {
     color-scheme: light dark;
@@ -21,6 +21,7 @@
     --coral-wash: light-dark(#faf1ed,#302520);
   }
   * { box-sizing: border-box; }
+  html, body { max-width: 100%; overflow-x: clip; }
   body {
     margin: 0;
     color: var(--ink);
@@ -38,26 +39,31 @@
   .ic-nav, .ic-footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 22px; }
   .ic-nav { min-height: 64px; border-bottom: 1px solid var(--line); padding: 12px 0; }
   .ic-brand { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 650; text-decoration: none; }
-  .ic-brand svg { width: 20px; height: 20px; color: var(--teal); }
+  .ic-brand svg { width: 20px; height: 20px; color: var(--teal); flex-shrink: 0; }
   .ic-nav-links { display: flex; align-items: center; gap: 4px 18px; flex-wrap: wrap; color: var(--muted); font-size: 13px; }
-  .ic-intro { padding: 30px 0 22px; }
-  h1 { font-size: clamp(28px,4.1vw,44px); line-height: 1.15; font-weight: 650; max-width: 850px; }
-  h2 { font-size: 23px; line-height: 1.35; font-weight: 650; }
+  .ic-intro { padding: 28px 0 20px; }
+  h1 { font-size: clamp(26px,4.1vw,42px); line-height: 1.15; font-weight: 650; max-width: 880px; }
+  h2 { font-size: 22px; line-height: 1.35; font-weight: 650; }
   h3 { font-size: 17px; line-height: 1.4; font-weight: 650; }
   .ic-subtitle { margin-top: 10px; color: var(--teal); font-weight: 600; }
-  .ic-cn { display: block; color: var(--muted); margin-top: 4px; font-size: .93em; font-weight: 400; line-height: 1.8; }
-  .ic-lead { max-width: 91ch; margin-top: 15px; }
-  .ic-stack { display: flex; flex-wrap: wrap; gap: 5px 18px; padding: 0; margin: 14px 0 0; list-style: none; color: var(--teal); font-size: 13px; font-weight: 600; }
+  .ic-cn { display: block; color: var(--muted); margin-top: 4px; font-size: .93em; font-weight: 400; line-height: 1.75; }
+  .ic-lead { max-width: 92ch; margin-top: 14px; }
+  .ic-stack { display: flex; flex-wrap: wrap; gap: 6px 18px; padding: 0; margin: 14px 0 0; list-style: none; color: var(--teal); font-size: 13px; font-weight: 600; }
   .ic-tabs { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; border-bottom: 1px solid var(--line); margin-bottom: 23px; }
   .ic-tab, .ic-static-link { min-width: 0; min-height: 51px; padding: 8px; text-align: left; font-size: 14px; line-height: 1.35; }
   .ic-tab { background: transparent; border: 0; border-bottom: 3px solid transparent; cursor: pointer; }
   .ic-tab[aria-selected="true"] { border-bottom-color: var(--teal); color: var(--teal); font-weight: 650; }
   .ic-tab small, .ic-static-link small { display: block; margin-top: 3px; color: var(--muted); font-size: 12px; font-weight: 400; }
   .ic-static-link { display: block; }
-  #cad-showcase-v12:not(.ic-enhanced) :is(.ic-tab,.ic-media-controls), #cad-showcase-v12.ic-enhanced .ic-static-link { display: none; }
-  .ic-panel { padding-bottom: 22px; scroll-margin-top: 12px; }
-  .ic-block { border-top: 1px solid var(--line); margin-top: 23px; padding-top: 19px; }
+  #cad-showcase-v12:not(.ic-enhanced) :is(.ic-tab,.ic-media-controls,.ic-zoom-btn), #cad-showcase-v12.ic-enhanced .ic-static-link { display: none; }
+  .ic-panel { padding-bottom: 24px; scroll-margin-top: 12px; }
+  .ic-block { border-top: 1px solid var(--line); margin-top: 24px; padding-top: 20px; }
   .ic-block p, .ic-card p, .ic-boundary p { margin-top: 7px; }
+  .ic-hero-wrap { margin-top: 16px; border: 1px solid var(--line); border-radius: 6px; padding: 10px; background: var(--soft); }
+  .ic-kpi-strip { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 10px; margin-top: 14px; }
+  .ic-kpi { border: 1px solid var(--line); border-radius: 5px; padding: 10px 12px; background: var(--soft); min-width: 0; }
+  .ic-kpi strong { display: block; font-size: 17px; color: var(--teal); }
+  .ic-kpi span { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
   .ic-boundary { margin-top: 16px; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); border: 1px solid var(--line); }
   .ic-boundary > div { min-width: 0; padding: 14px 16px; }
   .ic-boundary > div:first-child { background: var(--teal-wash); }
@@ -69,10 +75,12 @@
   .ic-card + .ic-card { border-top-color: var(--coral); }
   .ic-toolrow { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 20px; align-items: center; margin-bottom: 11px; }
   .ic-media-controls { display: flex; flex-wrap: wrap; gap: 7px; }
-  .ic-media-button { min-height: 38px; padding: 6px 10px; border: 1px solid var(--line); background: var(--paper); border-radius: 4px; font-size: 13px; cursor: pointer; }
+  .ic-media-button, .ic-zoom-btn { min-height: 36px; padding: 6px 11px; border: 1px solid var(--line); background: var(--paper); border-radius: 4px; font-size: 13px; cursor: pointer; }
   .ic-media-button[aria-pressed="true"] { color: var(--paper); background: var(--ink); border-color: var(--ink); }
-  figure + figure { margin-top: 13px; }
-  .ic-drawing { width: 100%; height: auto; max-height: 500px; display: block; object-fit: contain; background: #fff; border: 1px solid var(--line); }
+  .ic-zoom-btn { margin-top: 8px; display: inline-flex; align-items: center; gap: 6px; color: var(--teal); border-color: var(--teal); }
+  figure + figure { margin-top: 14px; }
+  .ic-drawing { width: 100%; max-width: 100%; height: auto; max-height: 540px; display: block; object-fit: contain; background: #fff; border: 1px solid var(--line); border-radius: 4px; }
+  #cad-showcase-v12.ic-enhanced .ic-drawing { cursor: zoom-in; }
   .ic-caption { color: var(--muted); font-size: 13px; margin-top: 8px; }
   .ic-topology { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,1fr); gap: 14px 24px; align-items: center; margin-top: 14px; }
   .ic-topology figure { min-width: 0; background: var(--soft); border: 1px solid var(--line); padding: 11px; }
@@ -85,25 +93,40 @@
   .ic-card-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; margin-top: 13px; align-items: start; }
   .ic-card-list details { border: 1px solid var(--line); padding: 10px 12px; min-width: 0; background: var(--soft); border-radius: 4px; }
   summary { cursor: pointer; font-weight: 600; }
-  .ic-table { width: 100%; border-collapse: collapse; table-layout: fixed; margin-top: 10px; font-size: 14px; }
-  .ic-table th, .ic-table td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
-  .ic-table tr > :first-child { width: 29%; }
+  .ic-table-wrap { width: 100%; overflow-x: auto; margin-top: 10px; }
+  .ic-table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 13.5px; }
+  .ic-table th, .ic-table td { text-align: left; padding: 8px 9px; border-bottom: 1px solid var(--line); vertical-align: top; overflow-wrap: anywhere; }
   .ic-table thead { color: var(--muted); }
+  .ic-badge-ok { color: var(--teal); font-weight: 650; }
+  .ic-badge-fail { color: var(--coral); font-weight: 650; }
   .ic-adr { margin: 8px 0 0; padding-left: 20px; }
   .ic-adr li { margin: 4px 0; }
-  code { font: .9em/1.65 Consolas,"Courier New",monospace; overflow-wrap: anywhere; }
-  .ic-code { background: var(--soft); padding: 13px; margin: 12px 0; border: 1px solid var(--line); border-radius: 4px; font-size: 13px; white-space: pre-wrap; overflow-wrap: anywhere; }
+  code { font: .89em/1.6 Consolas,"Courier New",monospace; overflow-wrap: anywhere; }
+  .ic-code { background: var(--soft); padding: 13px; margin: 12px 0; border: 1px solid var(--line); border-radius: 4px; font-size: 13px; white-space: pre-wrap; overflow-wrap: anywhere; max-width: 100%; }
   .ic-footer { border-top: 1px solid var(--line); padding: 16px 0 20px; color: var(--muted); font-size: 13px; }
+  dialog.ic-lightbox {
+    max-width: 95vw; max-height: 94vh; width: min(1240px, 95vw);
+    border: 1px solid var(--line); border-radius: 8px; padding: 14px;
+    background: var(--paper); color: var(--ink);
+  }
+  dialog.ic-lightbox::backdrop { background: rgba(15, 20, 24, 0.72); }
+  .ic-lightbox-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+  .ic-lightbox-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 13px; }
+  .ic-lightbox-viewport { overflow: auto; max-width: 100%; max-height: 75vh; background: #fff; border: 1px solid var(--line); padding: 8px; }
+  .ic-lightbox-img { display: block; width: 100%; max-width: none; height: auto; }
+  @media (max-width: 720px) {
+    .ic-kpi-strip { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  }
   @media (max-width: 640px) {
-    .ic-inner { padding: 0 16px; }
-    .ic-intro { padding-top: 22px; }
-    .ic-boundary, .ic-grid, .ic-topology, .ic-card-list { grid-template-columns: minmax(0,1fr); }
+    .ic-inner { padding: 0 14px; }
+    .ic-intro { padding-top: 20px; }
+    .ic-boundary, .ic-grid, .ic-topology, .ic-card-list, .ic-kpi-strip { grid-template-columns: minmax(0,1fr); }
     .ic-tabs { gap: 3px; }
-    .ic-tab, .ic-static-link { padding: 7px 3px; font-size: 13px; }
-    .ic-table th, .ic-table td { padding: 8px 6px; }
+    .ic-tab, .ic-static-link { padding: 7px 3px; font-size: 12.5px; }
+    .ic-table th, .ic-table td { padding: 7px 5px; font-size: 12.5px; }
   }
   @media (pointer: coarse) {
-    .ic-media-button, summary { min-height: 44px; }
+    .ic-media-button, .ic-zoom-btn, summary { min-height: 44px; }
   }
 </style>
 </head>
@@ -111,130 +134,244 @@
 <div id="cad-showcase-v12">
   <div class="ic-inner">
     <nav class="ic-nav" aria-label="Project navigation">
-      <a class="ic-brand" href="../../README.md"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="lucide lucide-box"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"></path><path d="m3.3 7 8.7 5 8.7-5"></path><path d="M12 22V12"></path></svg> CAD Agent Showcase</a>
+      <a class="ic-brand" href="https://github.com/SnowEagle-Kn/industrial-cad-agent-showcase/blob/main/README.md"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="lucide lucide-box"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"></path><path d="m3.3 7 8.7 5 8.7-5"></path><path d="M12 22V12"></path></svg> CAD Agent Showcase</a>
       <div class="ic-nav-links">
         <a href="https://github.com/SnowEagle-Kn/industrial-cad-agent-showcase">GitHub</a>
-        <a href="https://github.com/SnowEagle-Kn/industrial-cad-agent-showcase/releases/tag/v0.1.0">Historical v0.1.0 / 历史版本</a>
+        <a href="MEDIA.md">Media Provenance / 素材溯源</a>
+        <a href="https://github.com/SnowEagle-Kn/industrial-cad-agent-showcase/releases">Releases / 版本</a>
       </div>
     </nav>
 
     <header class="ic-intro">
       <h1>Industrial CAD Agent Showcase</h1>
-      <p class="ic-subtitle">Agent-Engineered Dual-Entry CAD Governance &amp; Orchestration Spine<span class="ic-cn" lang="zh-CN">Agent 工程化工业 CAD 双入口编排与可信治理骨架</span></p>
-      <p class="ic-lead">How do AI agents work on the same CAD decision without losing provenance or turning assumptions into approvals? Trace the public Python governance and orchestration from shared facts and blind review through revision gates and delivery evidence.<span class="ic-cn" lang="zh-CN">怎样让 AI Agent 协同完成 CAD 决策，同时保留证据来源，避免把假设当作批准？在公开的 Python 治理与编排层，可以从共享事实和盲评追踪到版本门控与交付证据。</span></p>
+      <p class="ic-subtitle">Closed-Loop Effect Showcase on <code>SYNTH-ADAPTER-PLATE-01</code> (v0.3.0)<span class="ic-cn" lang="zh-CN">基于合成基准件 <code>SYNTH-ADAPTER-PLATE-01</code> 的双入口工业 CAD 全链效果展示（v0.3.0）</span></p>
+      <p class="ic-lead">How do AI agents collaborate from ambiguous concept briefs to B-Rep engineering drawings without turning unverified guesses into shop-floor approvals? Explore the unified synthetic run connecting 7-state 3D evidence rendering, 5-seat blind evaluation across 128 weight vertices, single-fault parameter &amp; geometry gates, and OCCT four-view / <code>v3</code> drawings with independent readback.<span class="ic-cn" lang="zh-CN">AI Agent 怎样从模糊概念需求协同推进到 B-Rep 工程图纸，同时阻止未实证参数流入加工现场？本页展示同一合成算例贯穿“七态 3D 概念渲染 → 五席盲评与 128 顶点扰动 → 单故障门控拦截 → OCCT 四视图 / <code>v3</code> 详图与写读独立核对”的完整闭环效果。</span></p>
       <ul class="ic-stack">
         <li>82 core modules / 82 个核心模块</li>
         <li>30,588 local LOC / 本地行数</li>
-        <li>~5,000 public spine LOC / 公开骨架行数</li>
+        <li>1 benchmark part end-to-end / 同源算例全链实跑</li>
       </ul>
     </header>
 
     <div class="ic-tabs" aria-label="Project sections / 项目内容">
-      <a class="ic-static-link" href="#ic-overview">Overview<small lang="zh-CN">项目概览</small></a>
-      <a class="ic-static-link" href="#ic-agent">Agent Engineering<small lang="zh-CN">Agent 工程</small></a>
-      <a class="ic-static-link" href="#ic-technical">Technical &amp; Verification<small lang="zh-CN">技术与验证</small></a>
-      <button class="ic-tab" id="ic-overview-tab" type="button" aria-controls="ic-overview">Overview<small lang="zh-CN">项目概览</small></button>
-      <button class="ic-tab" id="ic-agent-tab" type="button" aria-controls="ic-agent">Agent Engineering<small lang="zh-CN">Agent 工程</small></button>
-      <button class="ic-tab" id="ic-technical-tab" type="button" aria-controls="ic-technical">Technical &amp; Verification<small lang="zh-CN">技术与验证</small></button>
+      <a class="ic-static-link" href="#ic-overview">Overview &amp; Drawings<small lang="zh-CN">闭环总览与出图</small></a>
+      <a class="ic-static-link" href="#ic-agent">5-Seat Eval &amp; Gates<small lang="zh-CN">盲评对比与拦截</small></a>
+      <a class="ic-static-link" href="#ic-technical">CLI &amp; Verification<small lang="zh-CN">实跑与验证边界</small></a>
+      <button class="ic-tab" id="ic-overview-tab" type="button" aria-controls="ic-overview">Overview &amp; Drawings<small lang="zh-CN">闭环总览与出图</small></button>
+      <button class="ic-tab" id="ic-agent-tab" type="button" aria-controls="ic-agent">5-Seat Eval &amp; Gates<small lang="zh-CN">盲评对比与拦截</small></button>
+      <button class="ic-tab" id="ic-technical-tab" type="button" aria-controls="ic-technical">CLI &amp; Verification<small lang="zh-CN">实跑与验证边界</small></button>
     </div>
 
     <main>
       <section class="ic-panel" id="ic-overview" aria-labelledby="ic-overview-title">
-        <h2 id="ic-overview-title">Public and private architecture<span class="ic-cn" lang="zh-CN">公开层与私有层</span></h2>
+        <h2 id="ic-overview-title">Act 1 · Closed-loop synthetic overview<span class="ic-cn" lang="zh-CN">第 1 幕 · 端到端闭环总览</span></h2>
+        <div class="ic-hero-wrap">
+          <figure>
+            <img class="ic-drawing" width="1920" height="680" src="media/hero-closed-loop-overview.png" alt="Four-act closed-loop overview of SYNTH-ADAPTER-PLATE-01 showing 3D seven-state concept render, five-seat evaluation ranking, dual single-fault refusals, and OCCT four-view drawing">
+            <figcaption class="ic-caption">End-to-end trace on <code>SYNTH-ADAPTER-PLATE-01</code> (180 × 120 × 12 mm chamfered adapter plate). Click any image to open the zoom lightbox.<span class="ic-cn" lang="zh-CN">同一合成算例 <code>SYNTH-ADAPTER-PLATE-01</code> 全链总览（点击任意图片可放大细看）。</span></figcaption>
+          </figure>
+          <button class="ic-zoom-btn" type="button" data-zoom-target="media/hero-closed-loop-overview.png">Zoom hero overview / 放大总览图</button>
+        </div>
+
+        <div class="ic-kpi-strip" aria-label="Measured run metrics">
+          <div class="ic-kpi"><strong>90.0 (C01 #1)</strong><span>5 seats · 0/128 flips<br>五席盲评 128 顶点稳定</span></div>
+          <div class="ic-kpi"><strong>2 / 2 Blocked</strong><span>NEG-A &amp; NEG-B isolated<br>双单故障精准拦截</span></div>
+          <div class="ic-kpi"><strong>135.00° Arc</strong><span>STEP vs DXF/PDF parity<br>写读复算零偏差</span></div>
+          <div class="ic-kpi"><strong>223,097.15 mm³</strong><span>11 cuts · 0 overlaps<br>实测 STEP 体积闭环</span></div>
+        </div>
+
         <div class="ic-boundary">
           <div>
             <h3>Public Python spine<span class="ic-cn" lang="zh-CN">公开 Python 骨架</span></h3>
-            <p>Source-derived governance, orchestration and contracts run on digest-checked synthetic fixtures. The public adapter returns pre-generated results.<span class="ic-cn" lang="zh-CN">同源治理、编排与契约在经摘要校验的合成夹具上运行，公开适配器返回预生成结果。</span></p>
+            <p>Source-derived governance, orchestration, and 12 Draft 2020-12 contracts run on digest-checked synthetic fixtures. Pre-generated PNGs document the local active engine's real closed-loop run.<span class="ic-cn" lang="zh-CN">同源治理、编排与 12 份 Draft 2020-12 契约在摘要校验夹具上运行；本页静态 PNG 来自本地现役真实引擎同一合成算例的实跑留痕。</span></p>
           </div>
           <div>
             <h3>Private industrial core<span class="ic-cn" lang="zh-CN">私有工业核心</span></h3>
-            <p><code>CoreEnginePort</code> separates calibrated PDF/DXF intake, parameter mapping, B-Rep operations, independent readback, and rendering from the public package.<span class="ic-cn" lang="zh-CN"><code>CoreEnginePort</code> 将 PDF/DXF 标定取数、参数映射、B-Rep 操作、独立回读和渲染隔离在公开包之外。</span></p>
+            <p><code>CoreEnginePort</code> isolates calibrated PDF/DXF intake, parameter bridge, OCCT B-Rep modeling, independent readback, and Z-buffer rendering outside this public repository.<span class="ic-cn" lang="zh-CN"><code>CoreEnginePort</code> 将 PDF/DXF 标定取数、参数桥、OCCT B-Rep 建模、独立回读与三维渲染隔离在公开仓库之外。</span></p>
           </div>
         </div>
-        <section class="ic-block">
-          <h3>Two ways into CAD<span class="ic-cn" lang="zh-CN">双入口流程</span></h3>
-          <div class="ic-grid">
-            <article class="ic-card">
-              <h3>Concept design<span class="ic-cn" lang="zh-CN">概念设计</span></h3>
-              <p>Bind a brief and its unknowns, compare five independently authored concepts, and capture the selected revision before visual delivery.<span class="ic-cn" lang="zh-CN">绑定需求和未知项，比较五席独立构思，在交付概念视图前记录选定版本。</span></p>
-            </article>
-            <article class="ic-card">
-              <h3>Drawing reconstruction<span class="ic-cn" lang="zh-CN">图纸复建</span></h3>
-              <p>Review source objects and missing engineering data before confirming the drawing revision. Replay exercises that binding on a fixed synthetic drawing.<span class="ic-cn" lang="zh-CN">复核原图对象和工程缺项，再确认图纸版本。公开回放以固定合成图验证该绑定。</span></p>
-            </article>
-          </div>
-        </section>
+
         <section class="ic-block" aria-labelledby="ic-drawings-title">
           <div class="ic-toolrow">
-            <h3 id="ic-drawings-title">Synthetic development drawings<span class="ic-cn" lang="zh-CN">合成开发出图</span></h3>
-            <div class="ic-media-controls" role="group" aria-label="Drawing examples / 出图样例">
-              <button class="ic-media-button" type="button" data-example="drawing" aria-pressed="true">Drawing route / 图纸链</button>
-              <button class="ic-media-button" type="button" data-example="pattern" aria-pressed="false">Pattern detail / 重复孔局部</button>
+            <h3 id="ic-drawings-title">Act 4 · OCCT B-Rep engineering drawings &amp; readback parity<span class="ic-cn" lang="zh-CN">第 4 幕 · OCCT 工程图成套预览与写读独立核对</span></h3>
+            <div class="ic-media-controls" role="group" aria-label="Drawing views / 出图视图切换">
+              <button class="ic-media-button" type="button" data-example="overview" aria-pressed="true">Four-View Overview / 四视图概览</button>
+              <button class="ic-media-button" type="button" data-example="detail" aria-pressed="false">v3 Detail &amp; Title Block / v3 详图与核对</button>
             </div>
           </div>
-          <figure data-example-panel="drawing">
-            <img class="ic-drawing" width="1263" height="893" src="media/design-drawing-example.png" alt="Complete four-view synthetic two-hole plate drawing with its original development labels">
-            <figcaption class="ic-caption">Complete four-view drawing from a synthetic drawing-reconstruction development case. Original labels are preserved.<span class="ic-cn" lang="zh-CN">合成图纸复建开发案例生成的完整四视图出图，保留原图面标识。</span></figcaption>
+          <figure data-example-panel="overview">
+            <img class="ic-drawing" width="1800" height="1273" src="media/adapter-plate-four-view-overview.png" alt="A2 1:1 four-view orthographic and isometric drawing of SYNTH-ADAPTER-PLATE-01 with 180 mm, 120 mm, 12 mm, 135.00 deg chamfer, DC1 2:1 callout, Ra 3.2 finish, and Datums A and B">
+            <figcaption class="ic-caption">A2 1:1 orthographic &amp; isometric sheet (<code>overview_page_1</code>): 180 × 120 × 12 mm chamfered plate, 2 symmetric closed slots, 4 × 2 mounting hole pattern, 135.00° interior chamfer angle, Datums A/B, and Ra 3.2 surface finish. Zero view overlap.<span class="ic-cn" lang="zh-CN">A2 1:1 四视图工程概览：倒角转接板、双闭合腰槽、4×2 安装孔阵列、135.00° 内角标注、基准 A/B 与粗糙度 Ra 3.2，无视图重叠与引线穿图。</span></figcaption>
+            <button class="ic-zoom-btn" type="button" data-zoom-target="media/adapter-plate-four-view-overview.png">Zoom four-view sheet / 放大四视图</button>
           </figure>
-          <figure data-example-panel="pattern">
-            <img class="ic-drawing" width="450" height="350" src="media/patterned-plate-isometric-detail.png" alt="Isometric detail crop of a synthetic 100-hole plate drawing">
-            <figcaption class="ic-caption">Lossless 450 × 350 PNG crop of a synthetic 100-hole plate. The full sheet is marked DEVELOPMENT FIXTURE / NOT FOR MANUFACTURE and has overlapping view regions. The illustration covers the crop only.<span class="ic-cn" lang="zh-CN">合成百孔板的 450 × 350 像素无损 PNG 摘图。原完整图标有 DEVELOPMENT FIXTURE / NOT FOR MANUFACTURE，且含视图区交叠。此处展示范围限该局部。</span></figcaption>
+          <figure data-example-panel="detail">
+            <img class="ic-drawing" width="1800" height="980" src="media/adapter-plate-v3-detail-and-titleblock.png" alt="v3 top-view detail sheet showing 135.00 degree interior angle arc, title block fields, and independent STEP write-vs-read verification parity table">
+            <figcaption class="ic-caption"><code>v3</code> complete top-view detail (<code>A1: 135.00°</code>), generated title block (<code>SYNTH-ADAPTER-PLATE-01</code>), and independent STEP-serialized disk readback verification.<span class="ic-cn" lang="zh-CN"><code>v3</code> 完整顶视详图（<code>135.00°</code> 内角弧）、标题栏页及独立写读一致性复算。</span></figcaption>
+            <button class="ic-zoom-btn" type="button" data-zoom-target="media/adapter-plate-v3-detail-and-titleblock.png">Zoom v3 detail &amp; parity / 放大详图与核对</button>
           </figure>
-          <p>Both figures are bounded development evidence. 两图均为限定范围的开发证据。 <a href="MEDIA.md">Media provenance / 素材来源</a></p>
+
+          <div class="ic-table-wrap">
+            <table class="ic-table">
+              <thead>
+                <tr>
+                  <th scope="col">Binding ID / 标识</th>
+                  <th scope="col">Check Kind / 核对类型</th>
+                  <th scope="col">Written / 写入声明</th>
+                  <th scope="col">Disk STEP Readback / 独立复算</th>
+                  <th scope="col">Status / 结论</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><code>E1</code></td><td><code>profile_edge</code> (edge 0)</td><td><code>180.00 mm</code></td><td><code>180.00 mm</code></td><td class="ic-badge-ok">PASS</td></tr>
+                <tr><td><code>E2</code></td><td><code>profile_edge</code> (edge 1)</td><td><code>120.00 mm</code></td><td><code>120.00 mm</code></td><td class="ic-badge-ok">PASS</td></tr>
+                <tr><td><code>A1</code></td><td><code>profile_angle</code> (vertex 3)</td><td><code>135.00°</code></td><td><code>135.00°</code> (<code>acos</code>)</td><td class="ic-badge-ok">PASS</td></tr>
+                <tr><td><code>D1</code></td><td><code>hole_diameter</code> (center bore)</td><td><code>28.00 mm</code></td><td><code>28.00 mm</code></td><td class="ic-badge-ok">PASS</td></tr>
+                <tr><td><code>S1</code></td><td><code>slot_centers</code> (left slot)</td><td><code>48.00 mm</code></td><td><code>48.00 mm</code></td><td class="ic-badge-ok">PASS</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="ic-caption">Trace chain: <code>G2 ACCEPT (locally_recorded)</code> → <code>bridge (8 features, DERIVED half() verified)</code> → <code>t04/v3 (14 overview pages + 7 detail pages, LOCAL_CHECK_PASSED)</code>. <a href="MEDIA.md">Media provenance / 素材溯源</a></p>
         </section>
       </section>
 
       <section class="ic-panel" id="ic-agent" aria-labelledby="ic-agent-title">
-        <h2 id="ic-agent-title">Five design seats, one blind review<span class="ic-cn" lang="zh-CN">五席独立设计与盲评</span></h2>
-        <div class="ic-topology">
-          <figure>
-            <svg viewBox="0 0 350 210" role="img" aria-labelledby="ic-topology-title ic-topology-desc">
-              <title id="ic-topology-title">Five-seat blind review topology / 五席盲评拓扑</title>
-              <desc id="ic-topology-desc">The coordinator P supplies a shared revision to five isolated design seats D0–D4. Their submissions pass through a v1.1 neutral evidence projection before reaching J0. P preserves the private mappings.</desc>
-              <path class="ic-svg-path" d="M175 38V52M38 52H312M38 52V70M106 52V70M175 52V70M244 52V70M312 52V70M38 100V113M106 100V113M175 100V126M244 100V113M312 100V113M38 113H312M175 155V177"></path>
-              <rect class="ic-svg-zone" x="101" y="8" width="148" height="30" rx="5"></rect>
-              <text class="ic-svg-label" x="175" y="27">P · Coordinator</text>
-              <rect class="ic-svg-zone" x="14" y="70" width="48" height="30" rx="5"></rect>
-              <rect class="ic-svg-zone" x="82" y="70" width="48" height="30" rx="5"></rect>
-              <rect class="ic-svg-zone" x="151" y="70" width="48" height="30" rx="5"></rect>
-              <rect class="ic-svg-zone" x="220" y="70" width="48" height="30" rx="5"></rect>
-              <rect class="ic-svg-zone" x="288" y="70" width="48" height="30" rx="5"></rect>
-              <text class="ic-svg-label" x="38" y="89">D0</text><text class="ic-svg-label" x="106" y="89">D1</text><text class="ic-svg-label" x="175" y="89">D2</text><text class="ic-svg-label" x="244" y="89">D3</text><text class="ic-svg-label" x="312" y="89">D4</text>
-              <rect class="ic-svg-zone" x="61" y="126" width="228" height="29" rx="5"></rect>
-              <text class="ic-svg-label" x="175" y="145">v1.1 · Neutral evidence packet</text>
-              <rect class="ic-svg-zone" x="101" y="177" width="148" height="27" rx="5"></rect>
-              <text class="ic-svg-label" x="175" y="195">J0 · Blind judge</text>
-            </svg>
-            <figcaption class="ic-caption">D0–D4 share an input revision. J0 receives neutral evidence and a bounded return route.<span class="ic-cn" lang="zh-CN">D0–D4 共享同一输入版本。J0 接收中性证据及限定回传路由。</span></figcaption>
+        <h2 id="ic-agent-title">Act 2 &amp; Act 3 · Seven-state evidence, five-seat blind review &amp; single-fault gates<span class="ic-cn" lang="zh-CN">第 2 幕与第 3 幕 · 七态着色、五席盲评与单故障拦截实录</span></h2>
+
+        <section class="ic-block" aria-labelledby="ic-seven-title">
+          <div class="ic-toolrow">
+            <h3 id="ic-seven-title">Act 2 · Seven-state 3D evidence isolation &amp; five-seat 128-vertex PK<span class="ic-cn" lang="zh-CN">第 2 幕 · 七态证据着色与五席盲评 128 顶点对比</span></h3>
+            <div class="ic-media-controls" role="group" aria-label="Concept evaluation views / 概念与盲评视图切换">
+              <button class="ic-media-button" type="button" data-concept="states" aria-pressed="true">7-State Highlight / 七态隔离</button>
+              <button class="ic-media-button" type="button" data-concept="five" aria-pressed="false">5-Seat &amp; 128-Vertex / 五席与128顶点</button>
+            </div>
+          </div>
+          <figure data-concept-panel="states">
+            <img class="ic-drawing" width="1680" height="840" src="media/concept-seven-states-highlight.png" alt="Side-by-side 3D Z-buffer render of seat C01 showing full seven-state evidence colors on the left and dimmed verified parts isolating ESTIMATED, ASSUMED, and UNKNOWN on the right">
+            <figcaption class="ic-caption">Seat <code>C01</code> rendered by the deterministic Z-buffer renderer: solid blue/teal verified parts vs translucent orange (<code>ESTIMATED</code>), yellow-dashed (<code>ASSUMED</code>), and wireframe (<code>UNKNOWN</code>).<span class="ic-cn" lang="zh-CN"><code>C01</code> 确定性 Z-buffer 渲染：实测/推导件与估算（橙边半透）、假设（黄虚线）、未知（灰虚线框）严格视觉隔离。</span></figcaption>
+            <button class="ic-zoom-btn" type="button" data-zoom-target="media/concept-seven-states-highlight.png">Zoom 7-state comparison / 放大七态对比</button>
           </figure>
-          <dl class="ic-roles">
-            <dt><a href="../../skills/wish-cad-frontend/prompts/P-coordinator.md">P · Coordinator / 协调</a></dt>
-            <dd>Owns the neutral brief and private mappings. 保管中性简报和私有映射。</dd>
-            <dt><a href="../../skills/wish-cad-frontend/prompts/D-designer.md">D0–D4 · Designers / 设计席</a></dt>
-            <dd>Develop proposals in separate contexts. 在隔离上下文中独立构思。</dd>
-            <dt><a href="../../skills/wish-cad-frontend/prompts/J0-judge.md">J0 · Judge / 裁判</a></dt>
-            <dd>Reads the projected packet and evaluates evidence. 只读取投影包并评估证据。</dd>
-            <dt><a href="../../skills/wish-cad-frontend/prompts/skeptic.md">Skeptic / 质疑席</a></dt>
-            <dd>Challenges a specific claim with a testable counterexample. 用可检验反例质疑具体判断。</dd>
-          </dl>
-        </div>
+          <figure data-concept-panel="five">
+            <img class="ic-drawing" width="1680" height="980" src="media/five-seat-blind-eval-128v.png" alt="Five isolated concept seats C01 through C05 including C04 hard-gate failure, 7-criterion score matrix, and 128-vertex perturbation summary">
+            <figcaption class="ic-caption">Real blind evaluation output on <code>SYNTH-ADAPTER-PLATE-01</code>: <code>C01</code> scores <code>90.0</code> and leads on all <code>128 / 128</code> weight vertices (<code>0</code> ranking flips, margin <code>3.33–12.31</code>); <code>C04</code> fails <code>G2/G3</code> and remains in the denominator with <code>total=None</code>. Independent ±1 score envelope is non-robust (<code>false</code>) and reported separately.<span class="ic-cn" lang="zh-CN">五席盲评实测结果：<code>C01</code>（90.0）在全部 128 个权重顶点下排序稳定（0 次反转），<code>C04</code> 硬门失败留存分母；独立 ±1 评分包络按规程单独报告为 <code>false</code>。</span></figcaption>
+            <button class="ic-zoom-btn" type="button" data-zoom-target="media/five-seat-blind-eval-128v.png">Zoom 5-seat &amp; 128v chart / 放大五席盲评图</button>
+          </figure>
+
+          <div class="ic-table-wrap">
+            <table class="ic-table">
+              <thead>
+                <tr>
+                  <th scope="col">Seat / 席位</th>
+                  <th scope="col">Concept / 构型</th>
+                  <th scope="col">Gates / 门槛</th>
+                  <th scope="col">Score / 综合分</th>
+                  <th scope="col">128v Leader / 名次</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><code>C01</code></td><td>Dual-Rib Chamfered Plate</td><td class="ic-badge-ok">PASS_CONCEPT</td><td><code>90.0</code></td><td><code>#1 (128/128 vertices)</code></td></tr>
+                <tr><td><code>C02</code></td><td>Wide-Flange Sleeve</td><td class="ic-badge-ok">PASS_CONCEPT</td><td><code>82.0</code></td><td><code>#2 (margin 8.0)</code></td></tr>
+                <tr><td><code>C03</code></td><td>Modular Split-Saddle</td><td><code>CONDITIONAL (G3)</code></td><td><code>75.0</code></td><td><code>#3</code></td></tr>
+                <tr><td><code>C04</code></td><td>Single-Cantilever Thin</td><td class="ic-badge-fail">FAIL (G2, G3)</td><td><code>None</code></td><td>Excluded (kept in denominator)</td></tr>
+                <tr><td><code>C05</code></td><td>Compact High-Boss</td><td class="ic-badge-ok">PASS_CONCEPT</td><td><code>69.6</code></td><td><code>#4</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="ic-block" aria-labelledby="ic-gates-title">
+          <h3 id="ic-gates-title">Act 3 · Isolated single-fault refusals (Before / After)<span class="ic-cn" lang="zh-CN">第 3 幕 · 双单故障门控与几何边界拦截实录</span></h3>
+          <figure>
+            <img class="ic-drawing" width="1680" height="760" src="media/gates-and-geometry-refusals.png" alt="Three-column comparison of NEG-A parameter block, NEG-B cut overlap block, and positive G2 to OCCT t04 chain">
+            <figcaption class="ic-caption">Two single-fault negative probes run independently against the exact same <code>SYNTH-ADAPTER-PLATE-01</code> geometry so one gate never masks the other.<span class="ic-cn" lang="zh-CN">两项单故障负例分别独立实跑，互不遮蔽：<code>NEG-A</code> 在参数桥即拦截未确认参数；<code>NEG-B</code> 参数全合法过桥后，被几何探针精准拦截孔槽重叠。</span></figcaption>
+            <button class="ic-zoom-btn" type="button" data-zoom-target="media/gates-and-geometry-refusals.png">Zoom gate refusal panel / 放大拦截对比</button>
+          </figure>
+          <div class="ic-table-wrap">
+            <table class="ic-table">
+              <thead>
+                <tr>
+                  <th scope="col">Case / 用例</th>
+                  <th scope="col">Injected Fault / 单故障注入</th>
+                  <th scope="col">Exit &amp; Code / 退出码与拒止码</th>
+                  <th scope="col">Outcome / 拦截位置</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>NEG-A-ASSUMED-PARAM</code></td>
+                  <td>Only <code>profile.thickness</code> set to <code>ASSUMED</code> (geometry valid)</td>
+                  <td class="ic-badge-fail"><code>exit 1</code> · <code>PARAMETERS_BLOCKING</code></td>
+                  <td>Blocked at parameter bridge before B-Rep</td>
+                </tr>
+                <tr>
+                  <td><code>NEG-B-CUT-OVERLAP</code></td>
+                  <td>All params <code>ELIGIBLE</code>; center bore moved to <code>[42, 60]</code> overlapping left slot</td>
+                  <td class="ic-badge-fail"><code>bridge 0</code> → <code>backend exit 2</code> · <code>CUT_OVERLAP</code> (<code>-8.0 mm</code>)</td>
+                  <td>Crosses parameter bridge; blocked by geometry probe</td>
+                </tr>
+                <tr>
+                  <td><code>SYNTH-ADAPTER-PLATE-01</code></td>
+                  <td>Zero faults · <code>G2 ACCEPT</code> + <code>DERIVED half()</code> + valid wall gaps</td>
+                  <td class="ic-badge-ok"><code>exit 0</code> · <code>LOCAL_CHECK_PASSED</code></td>
+                  <td>Produces STEP, DXF, 14+7 PDF pages, readback PASS</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="ic-block">
+          <h3>Five-seat topology &amp; roles<span class="ic-cn" lang="zh-CN">五席盲评拓扑与角色边界</span></h3>
+          <div class="ic-topology">
+            <figure>
+              <svg viewBox="0 0 350 210" role="img" aria-labelledby="ic-topology-title ic-topology-desc">
+                <title id="ic-topology-title">Five-seat blind review topology / 五席盲评拓扑</title>
+                <desc id="ic-topology-desc">The coordinator P supplies a shared revision to five isolated design seats D0–D4. Their submissions pass through a v1.1 neutral evidence projection before reaching J0. P preserves the private mappings.</desc>
+                <path class="ic-svg-path" d="M175 38V52M38 52H312M38 52V70M106 52V70M175 52V70M244 52V70M312 52V70M38 100V113M106 100V113M175 100V126M244 100V113M312 100V113M38 113H312M175 155V177"></path>
+                <rect class="ic-svg-zone" x="101" y="8" width="148" height="30" rx="5"></rect>
+                <text class="ic-svg-label" x="175" y="27">P · Coordinator</text>
+                <rect class="ic-svg-zone" x="14" y="70" width="48" height="30" rx="5"></rect>
+                <rect class="ic-svg-zone" x="82" y="70" width="48" height="30" rx="5"></rect>
+                <rect class="ic-svg-zone" x="151" y="70" width="48" height="30" rx="5"></rect>
+                <rect class="ic-svg-zone" x="220" y="70" width="48" height="30" rx="5"></rect>
+                <rect class="ic-svg-zone" x="288" y="70" width="48" height="30" rx="5"></rect>
+                <text class="ic-svg-label" x="38" y="89">D0</text><text class="ic-svg-label" x="106" y="89">D1</text><text class="ic-svg-label" x="175" y="89">D2</text><text class="ic-svg-label" x="244" y="89">D3</text><text class="ic-svg-label" x="312" y="89">D4</text>
+                <rect class="ic-svg-zone" x="61" y="126" width="228" height="29" rx="5"></rect>
+                <text class="ic-svg-label" x="175" y="145">v1.1 · Neutral evidence packet</text>
+                <rect class="ic-svg-zone" x="101" y="177" width="148" height="27" rx="5"></rect>
+                <text class="ic-svg-label" x="175" y="195">J0 · Blind judge</text>
+              </svg>
+              <figcaption class="ic-caption">D0–D4 share an input revision. J0 receives neutral evidence and a bounded return route.<span class="ic-cn" lang="zh-CN">D0–D4 共享同一输入版本。J0 接收中性证据及限定回传路由。</span></figcaption>
+            </figure>
+            <dl class="ic-roles">
+              <dt><a href="https://github.com/SnowEagle-Kn/industrial-cad-agent-showcase/blob/main/skills/wish-cad-frontend/prompts/P-coordinator.md">P · Coordinator / 协调</a></dt>
+              <dd>Owns the neutral brief and private mappings. 保管中性简报和私有映射。</dd>
+              <dt><a href="https://github.com/SnowEagle-Kn/industrial-cad-agent-showcase/blob/main/skills/wish-cad-frontend/prompts/D-designer.md">D0–D4 · Designers / 设计席</a></dt>
+              <dd>Develop proposals in separate contexts. 在隔离上下文中独立构思。</dd>
+              <dt><a href="https://github.com/SnowEagle-Kn/industrial-cad-agent-showcase/blob/main/skills/wish-cad-frontend/prompts/J0-judge.md">J0 · Judge / 裁判</a></dt>
+              <dd>Reads the projected packet and evaluates evidence. 只读取投影包并评估证据。</dd>
+              <dt><a href="https://github.com/SnowEagle-Kn/industrial-cad-agent-showcase/blob/main/skills/wish-cad-frontend/prompts/skeptic.md">Skeptic / 质疑席</a></dt>
+              <dd>Challenges a specific claim with a testable counterexample. 用可检验反例质疑具体判断。</dd>
+            </dl>
+          </div>
+        </section>
+
         <section class="ic-block">
           <h3>Six engineering controls<span class="ic-cn" lang="zh-CN">六项工程护栏</span></h3>
           <div class="ic-card-list">
             <details>
               <summary>Core capability isolation / 核心能力隔离</summary>
               <p>Seven port operations keep private CAD behind a fixture allowlist. Requests outside public scope return a refusal.<span class="ic-cn" lang="zh-CN">七个端口操作通过夹具白名单隔离私有 CAD。超出公开范围的请求返回拒止。</span></p>
-              <p><a href="../../cad_agent_showcase/ports/core_engine.py">Port contract / 端口契约</a></p>
+              <p><a href="https://github.com/SnowEagle-Kn/industrial-cad-agent-showcase/blob/main/cad_agent_showcase/ports/core_engine.py">Port contract / 端口契约</a></p>
             </details>
             <details>
               <summary>Readable neutral evidence / 可回读的中性证据</summary>
               <p>The v1.1 projection rewrites allowed evidence paths and removes identity signals while retaining the engineering claim.<span class="ic-cn" lang="zh-CN">v1.1 重写允许的证据路径，去除身份线索，保留工程判断所需内容。</span></p>
-              <p><a href="../../cad_agent_showcase/governance/neutral_evidence.py">Evidence mapper / 证据映射</a></p>
+              <p><a href="https://github.com/SnowEagle-Kn/industrial-cad-agent-showcase/blob/main/cad_agent_showcase/governance/neutral_evidence.py">Evidence mapper / 证据映射</a></p>
             </details>
             <details>
               <summary>Score bounds and ranking flips / 区间评分与名次反转</summary>
               <p>Seven criteria and 128 common weight vertices show when pairwise order can reverse.<span class="ic-cn" lang="zh-CN">七项标准与 128 个共同权重顶点可揭示两案排序何时反转。</span></p>
-              <p><a href="../../cad_agent_showcase/governance/scoring.py">Scoring code / 评分实现</a></p>
+              <p><a href="https://github.com/SnowEagle-Kn/industrial-cad-agent-showcase/blob/main/cad_agent_showcase/governance/scoring.py">Scoring code / 评分实现</a></p>
             </details>
             <details>
               <summary>Independent engineering readback / 写读独立核对</summary>
@@ -244,26 +381,16 @@
             <details>
               <summary>Revision and handoff evidence / 版本与交接证据</summary>
               <p>A revised input invalidates affected approvals. Outbox, send, consume and ACK each have distinct evidence.<span class="ic-cn" lang="zh-CN">输入改版使受影响的确认失效。入箱、发送、消费和 ACK 各有证据。</span></p>
-              <p><a href="../../cad_agent_showcase/orchestration/session_handoff.py">Handoff code / 交接实现</a></p>
+              <p><a href="https://github.com/SnowEagle-Kn/industrial-cad-agent-showcase/blob/main/cad_agent_showcase/orchestration/session_handoff.py">Handoff code / 交接实现</a></p>
             </details>
             <details>
               <summary>Contracts, states and gates / 契约、状态与门控</summary>
               <p>Schema checks, 25 states, and five verification layers serve distinct purposes. G1 checks data and G2 checks an independent authorization event.<span class="ic-cn" lang="zh-CN">Schema 校验、25 态机与五层验证承担不同职责。G1 核工程数据，G2 核独立授权事件。</span></p>
-              <p><a href="../../cad_agent_showcase/orchestration/gating.py">Gate implementation / 门控实现</a></p>
+              <p><a href="https://github.com/SnowEagle-Kn/industrial-cad-agent-showcase/blob/main/cad_agent_showcase/orchestration/gating.py">Gate implementation / 门控实现</a></p>
             </details>
           </div>
         </section>
-        <section class="ic-block">
-          <h3>Asset boundaries<span class="ic-cn" lang="zh-CN">资产分层</span></h3>
-          <table class="ic-table">
-            <thead><tr><th scope="col">Tier / 层</th><th scope="col">Contents and distribution / 内容与分发边界</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">A · Private</th><td>Calibrated drawing intake, parameter bridge, OCCT B-Rep, native sheet output, independent readback, scene rendering.<span class="ic-cn" lang="zh-CN">原图标定取数、参数桥、OCCT B-Rep、原生出图、独立回读与场景渲染留在私有层。</span></td></tr>
-              <tr><th scope="row">B · Source display</th><td>Sanitized governance source, skill and role contracts, 12 schemas plus one runtime policy and acceptance checklist.<span class="ic-cn" lang="zh-CN">脱敏治理源码、Skill 与角色契约、12 份 Schema、一份运行策略及验收清单。</span></td></tr>
-              <tr><th scope="row">C · Source display</th><td>Lifecycle, gates, handoff and delivery, with a seven-operation port and an allowlisted replay engine.<span class="ic-cn" lang="zh-CN">生命周期、门控、交接、交付，加上七操作端口和白名单回放引擎。</span></td></tr>
-            </tbody>
-          </table>
-        </section>
+
         <section class="ic-block">
           <h3>Architecture decisions<span class="ic-cn" lang="zh-CN">工程决策记录</span></h3>
           <ol class="ic-adr">
@@ -278,7 +405,7 @@
       </section>
 
       <section class="ic-panel" id="ic-technical" aria-labelledby="ic-technical-title">
-        <h2 id="ic-technical-title">Run the public workflow<span class="ic-cn" lang="zh-CN">运行公开工作流</span></h2>
+        <h2 id="ic-technical-title">Act 5 · CLI commands, real replay output &amp; boundary verification<span class="ic-cn" lang="zh-CN">第 5 幕 · 本地实跑 CLI、验证回执与工程边界</span></h2>
         <p>Run these commands at the source root with Python 3.12. 使用 Python 3.12，在源码根目录执行。</p>
         <pre class="ic-code"><code>python -m cad_agent_showcase demo concept --replay
 python -m cad_agent_showcase demo drawing --replay
@@ -287,28 +414,47 @@ python -m cad_agent_showcase demo eval --replay
 python -m cad_agent_showcase demo gates --replay
 python -m cad_agent_showcase verify-boundary
 python contracts/verify_checklist.py
-python -m unittest discover</code></pre>
-        <table class="ic-table">
-          <thead><tr><th scope="col">Exit / 退出码</th><th scope="col">Meaning / 语义</th></tr></thead>
-          <tbody>
-            <tr><th scope="row"><code>0</code></th><td>Requested scenario completed or expected checks matched. 场景完成或检查符合预期。</td></tr>
-            <tr><th scope="row"><code>1</code></th><td>Refusal or disclosure-scan finding. 拒止或分发扫描有发现。</td></tr>
-            <tr><th scope="row"><code>2</code></th><td>Input, usage or fixture-integrity error. 输入、用法或夹具完整性错误。</td></tr>
-            <tr><th scope="row"><code>3</code></th><td>Replay engine or stage failure. 回放引擎或阶段失败。</td></tr>
-          </tbody>
-        </table>
+python -m unittest discover -s tests -t .</code></pre>
+        <pre class="ic-code"><code>$ python -m cad_agent_showcase verify-boundary
+{
+  "can_enter_p2": false,
+  "code": "OK",
+  "command": "verify-boundary",
+  "data": {
+    "boundary_probes": 2,
+    "fixed_assets_verified": 23,
+    "problems": []
+  },
+  "engine": "ReplayEngine",
+  "engineering_approval": false,
+  "evidence_type": "replay",
+  "production_approved": false,
+  "status": "OK",
+  "verified_truth": false
+}</code></pre>
+        <div class="ic-table-wrap">
+          <table class="ic-table">
+            <thead><tr><th scope="col">Exit / 退出码</th><th scope="col">Meaning / 语义</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><code>0</code></th><td>Requested scenario completed or expected checks matched. 场景完成或检查符合预期。</td></tr>
+              <tr><th scope="row"><code>1</code></th><td>Refusal or disclosure-scan finding. 拒止或分发扫描有发现。</td></tr>
+              <tr><th scope="row"><code>2</code></th><td>Input, usage or fixture-integrity error. 输入、用法或夹具完整性错误。</td></tr>
+              <tr><th scope="row"><code>3</code></th><td>Replay engine or stage failure. 回放引擎或阶段失败。</td></tr>
+            </tbody>
+          </table>
+        </div>
         <section class="ic-block">
           <h3>Contracts and checks<span class="ic-cn" lang="zh-CN">契约与检查</span></h3>
-          <p>The repository carries <strong>12 Draft 2020-12 schemas and one runtime policy</strong>. All 72 acceptance items have status <code>NOT_RUN</code>. The structural check verifies the checklist and coverage records.<span class="ic-cn" lang="zh-CN">仓库包含 <strong>12 份 Draft 2020-12 Schema 和一份运行策略</strong>。72 项验收条目全部为 <code>NOT_RUN</code>。结构核验检查清单与覆盖记录。</span></p>
-          <p><a href="../../contracts/acceptance-checklist-72.json">Checklist / 清单</a> · <a href="../../contracts/requirements-coverage.json">Coverage / 覆盖</a> · <a href="../../contracts/cognition/carrier-and-anonymization-policy.json">Runtime policy / 运行策略</a></p>
+          <p>The repository carries <strong>12 Draft 2020-12 schemas and one runtime policy</strong>. All 72 acceptance items have status <code>NOT_RUN</code>. The structural check verifies the checklist and coverage records, and <code>tests/test_showcase_links.py</code> validates all showcase relative assets and <code>blob/main</code> source links identically in both Git checkouts and <code>git archive</code> snapshots.<span class="ic-cn" lang="zh-CN">仓库包含 <strong>12 份 Draft 2020-12 Schema 和一份运行策略</strong>。72 项验收条目全部为 <code>NOT_RUN</code>。新增 <code>tests/test_showcase_links.py</code> 校验展示页离线资源与仓内 <code>blob/main</code> 链接，在 Git 检出与无 <code>.git</code> 快照下判定一致。</span></p>
+          <p><a href="https://github.com/SnowEagle-Kn/industrial-cad-agent-showcase/blob/main/contracts/acceptance-checklist-72.json">Checklist / 清单</a> · <a href="https://github.com/SnowEagle-Kn/industrial-cad-agent-showcase/blob/main/contracts/requirements-coverage.json">Coverage / 覆盖</a> · <a href="https://github.com/SnowEagle-Kn/industrial-cad-agent-showcase/blob/main/contracts/cognition/carrier-and-anonymization-policy.json">Runtime policy / 运行策略</a></p>
           <p>The workflow config uses Windows and Ubuntu with Python 3.12. Consult GitHub Actions for the commit in use.<span class="ic-cn" lang="zh-CN">CI 配置使用 Windows 和 Ubuntu 上的 Python 3.12。运行状态请按所用提交在 GitHub Actions 查看。</span></p>
-          <p><a href="../../.github/workflows/ci.yml">Workflow configuration / CI 配置</a> · <a href="https://github.com/SnowEagle-Kn/industrial-cad-agent-showcase/actions">Commit checks / 提交检查</a> · <a href="../../tests/test_disclosure_boundary.py">Disclosure test / 分发边界测试</a></p>
+          <p><a href="https://github.com/SnowEagle-Kn/industrial-cad-agent-showcase/blob/main/.github/workflows/ci.yml">Workflow configuration / CI 配置</a> · <a href="https://github.com/SnowEagle-Kn/industrial-cad-agent-showcase/actions">Commit checks / 提交检查</a> · <a href="https://github.com/SnowEagle-Kn/industrial-cad-agent-showcase/blob/main/tests/test_disclosure_boundary.py">Disclosure test / 分发边界测试</a> · <a href="https://github.com/SnowEagle-Kn/industrial-cad-agent-showcase/blob/main/tests/test_showcase_links.py">Showcase link test / 展示链接测试</a></p>
         </section>
         <section class="ic-block">
           <h3>Rights and engineering limits<span class="ic-cn" lang="zh-CN">权利与工程边界</span></h3>
           <p>Source display with rights reserved, subject to applicable law, platform terms and explicit agreements. The public package covers synthetic inputs, simulated confirmations and pre-generated media. Live agents, production CAD generation, real-user drawing processing and manufacturing approval are outside that scope.<span class="ic-cn" lang="zh-CN">源码展示、权利保留，受适用法律、平台条款和明确协议约束。公开包限合成输入、模拟确认和预生成媒体。实时 Agent、生产用 CAD 出图、真实用户图纸处理及制造批准在此范围之外。</span></p>
           <p>The engineering flags <code>verified_truth</code>, <code>engineering_approval</code>, <code>can_enter_p2</code>, and <code>production_approved</code> stay <code>false</code>.<span class="ic-cn" lang="zh-CN">上述四个工程标记始终为 <code>false</code>。</span></p>
-          <p><a href="../../LICENSE-PENDING.md">Source-display terms / 源码展示条款</a> · <a href="../../RIGHTS-AND-SOURCES.md">Rights and sources / 权利与来源</a> · <a href="../architecture.md">Public architecture / 公开架构</a></p>
+          <p><a href="https://github.com/SnowEagle-Kn/industrial-cad-agent-showcase/blob/main/LICENSE-PENDING.md">Source-display terms / 源码展示条款</a> · <a href="https://github.com/SnowEagle-Kn/industrial-cad-agent-showcase/blob/main/RIGHTS-AND-SOURCES.md">Rights and sources / 权利与来源</a> · <a href="../architecture.md">Public architecture / 公开架构</a></p>
         </section>
       </section>
     </main>
@@ -316,14 +462,26 @@ python -m unittest discover</code></pre>
   </div>
 </div>
 
+<dialog id="ic-lightbox" class="ic-lightbox" aria-labelledby="ic-lightbox-caption">
+  <div class="ic-lightbox-bar">
+    <strong id="ic-lightbox-caption">Preview</strong>
+    <div class="ic-lightbox-controls">
+      <label for="ic-lightbox-scale">Zoom / 缩放 <input id="ic-lightbox-scale" type="range" min="50" max="240" value="100"></label>
+      <span id="ic-lightbox-pct">100%</span>
+      <button id="ic-lightbox-close" class="ic-media-button" type="button" autofocus>Close / 关闭</button>
+    </div>
+  </div>
+  <div class="ic-lightbox-viewport">
+    <img id="ic-lightbox-img" class="ic-lightbox-img" alt="Zoomed showcase image">
+  </div>
+</dialog>
+
 <script>
   (() => {
     const root = document.getElementById('cad-showcase-v12');
     const tabList = root.querySelector('.ic-tabs');
     const tabs = [...tabList.querySelectorAll('.ic-tab')];
     const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
-    const examples = [...root.querySelectorAll('[data-example]')];
-    const figures = [...root.querySelectorAll('[data-example-panel]')];
 
     function selectTab(index) {
       tabs.forEach((tab, item) => {
@@ -334,11 +492,16 @@ python -m unittest discover</code></pre>
       });
     }
 
-    function selectExample(name) {
-      examples.forEach(button => {
-        button.setAttribute('aria-pressed', String(button.dataset.example === name));
-      });
-      figures.forEach(figure => { figure.hidden = figure.dataset.examplePanel !== name; });
+    function setupToggle(btnAttr, panelAttr) {
+      const btns = [...root.querySelectorAll(`[${btnAttr}]`)];
+      const items = [...root.querySelectorAll(`[${panelAttr}]`)];
+      if (!btns.length || !items.length) return;
+      const activate = value => {
+        btns.forEach(btn => btn.setAttribute('aria-pressed', String(btn.getAttribute(btnAttr) === value)));
+        items.forEach(el => { el.hidden = el.getAttribute(panelAttr) !== value; });
+      };
+      btns.forEach(btn => btn.addEventListener('click', () => activate(btn.getAttribute(btnAttr))));
+      activate(btns[0].getAttribute(btnAttr));
     }
 
     tabList.setAttribute('role', 'tablist');
@@ -363,11 +526,51 @@ python -m unittest discover</code></pre>
         tabs[next].focus();
       });
     });
-    examples.forEach(button => button.addEventListener('click', () => selectExample(button.dataset.example)));
+
+    setupToggle('data-example', 'data-example-panel');
+    setupToggle('data-concept', 'data-concept-panel');
+
+    const dialog = document.getElementById('ic-lightbox');
+    const zoomImg = document.getElementById('ic-lightbox-img');
+    const zoomScale = document.getElementById('ic-lightbox-scale');
+    const zoomPct = document.getElementById('ic-lightbox-pct');
+    const zoomCap = document.getElementById('ic-lightbox-caption');
+    const zoomClose = document.getElementById('ic-lightbox-close');
+
+    function openLightbox(src, alt) {
+      if (!dialog || typeof dialog.showModal !== 'function') return;
+      zoomImg.src = src;
+      zoomImg.alt = alt || 'Showcase preview';
+      zoomCap.textContent = alt || 'Showcase preview';
+      zoomScale.value = '100';
+      zoomImg.style.width = '100%';
+      zoomPct.textContent = '100%';
+      dialog.showModal();
+    }
+
+    if (dialog && zoomImg && zoomScale && zoomClose) {
+      root.querySelectorAll('img.ic-drawing').forEach(img => {
+        img.addEventListener('click', () => openLightbox(img.getAttribute('src'), img.getAttribute('alt')));
+      });
+      root.querySelectorAll('[data-zoom-target]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-zoom-target');
+          const img = root.querySelector(`img[src="${target}"]`);
+          openLightbox(target, img ? img.getAttribute('alt') : target);
+        });
+      });
+      zoomScale.addEventListener('input', () => {
+        zoomImg.style.width = zoomScale.value + '%';
+        zoomPct.textContent = zoomScale.value + '%';
+      });
+      zoomClose.addEventListener('click', () => dialog.close());
+      dialog.addEventListener('click', event => {
+        if (event.target === dialog) dialog.close();
+      });
+    }
 
     const initial = panels.findIndex(panel => '#' + panel.id === window.location.hash);
     selectTab(Math.max(initial, 0));
-    selectExample(examples[0].dataset.example);
     root.classList.add('ic-enhanced');
   })();
 </script>

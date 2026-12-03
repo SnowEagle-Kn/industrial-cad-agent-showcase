@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.3.0 source candidate
+
+- Upgrades the public showcase (`README.md`, `docs/showcase/index.html`, `docs/showcase/MEDIA.md`, and `docs/showcase/media/*.png`) to a five-act closed-loop effect demonstration built on the unified synthetic benchmark `SYNTH-ADAPTER-PLATE-01` (`180 × 120 × 12 mm` chamfered adapter plate).
+- Replaces the two v0.2.0 media assets with six `tEXt`-tagged, zero-`eXIf` PNGs documenting 7-state 3D evidence isolation, five-seat blind evaluation (`C01`–`C05` with `C04` `FAIL` counterexample and 128-vertex perturbation), dual single-fault gate/probe refusals (`NEG-A` `PARAMETERS_BLOCKING`, `NEG-B` `CUT_OVERLAP`), A2 1:1 four-view drawing, and `v3` top-view detail (`135.00°` interior chamfer arc) with independent STEP readback parity.
+- Fixes `docs/showcase/index.html` out-of-`docs/` links to canonical `blob/main/<path>` URLs for GitHub Pages (`/docs`) compatibility, adds a native `<dialog>` zoom lightbox under `default-src 'none'` CSP, and adds `tests/test_showcase_links.py` (stdlib-only, `.git`-independent, verified identically across Git checkouts and `git archive` unpacked snapshots).
+- Preserves `cad_agent_showcase/`, all 23 `_FIXED_ASSETS`, the 12 schemas, the 72 `NOT_RUN` acceptance items, and all source-display rights terms byte-unchanged.
+
 ## v0.2.0 source candidate
 
 - Adds the same-source governance layer, workflow contracts and explicit
