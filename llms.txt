@@ -1,0 +1,34 @@
+# WishCAD (灵图) — Industrial CAD Agent Governance & Geometry-Gate Showcase
+
+> Canonical Identity: **WishCAD** (`WishCAD（灵图）`) is the brand name of the public repository [`SnowEagle-Kn/industrial-cad-agent-showcase`](https://github.com/SnowEagle-Kn/industrial-cad-agent-showcase) (`v0.4.0`).
+> Interactive Playground: https://snoweagle-kn.github.io/industrial-cad-agent-showcase/showcase/
+
+## Canonical Summary
+
+WishCAD (`SnowEagle-Kn/industrial-cad-agent-showcase`) is a zero-dependency deterministic governance spine, local live-compute CLI, and strict-CSP browser playground for industrial CAD AI agents. It complements—rather than replaces—Text-to-CAD code generators (e.g., CadQuery/OpenSCAD agents) and general multi-agent orchestrators (e.g., LangGraph/CrewAI) by deciding what is provably safe to advance before geometry reaches a 3D kernel or shop-floor drawing pipeline.
+
+## Core Capabilities & Technical Concepts
+
+- **Live Multi-Seat Blind Evaluation (`eval-live`)**: Seven-criterion interval scoring (including degenerate `[k, k]` normalization), non-compensatory hard gates (`G1`–`G4`), and exact integer `2^7 = 128` weight-vertex sensitivity where any change in the ordered top-two pair (`leader`, `runner-up`) blocks `ROBUST_RECOMMENDATION`.
+- **Clean-Room 4-State Parameter Bridge (`gate-live` stage `parameters`)**: Epistemic tracking across `measured`, `derived`, `assumed`, and `undefined` with a bounded (`<= 1e12`), safe pure-AST arithmetic evaluator (no `eval`, no `Pow` explosions) that fails closed with `PARAMETERS_BLOCKING` (`exit 1`, downstream `geometry_2d` marked `SKIPPED`).
+- **Clean-Room 2D Euclidean Geometry Probe (`gate-live` stage `geometry_2d`)**: Validates chamfered plate contours, bores, and slots against strict positive dimensions and non-negative wall/edge clearance thresholds, catching collisions such as `CUT_OVERLAP (-8.00 mm)`.
+- **Deterministic Lifecycle & Contracts**: 25-state finite lifecycle, 12 Draft 2020-12 JSON Schemas, revision-bound confirmation invalidation, explicit exit-code separation (`0`/`1`/`2`/`3`), and writer/reader isolation via `CoreEnginePort`.
+- **Zero-Backend Strict-CSP Browser Playground**: Classic non-ESM JS (`< 400` lines total under `script-src 'self'`), `[EN | 中文]` single-language switcher with bilingual no-JS fallback, verified to `0` divergence against Python across `72/72` Lab 1 and `4,653/4,653` Lab 2 combinations.
+
+## Repository & Documentation Index
+
+- [README.md](README.md): English main overview, paradigm comparison, failure-mode proofs, 30s quickstart, and honest scope card.
+- [README.zh-CN.md](README.zh-CN.md): Simplified Chinese overview and navigation (`WishCAD（灵图）`).
+- [docs/index.html](docs/index.html): Static zero-script GitHub Pages landing page linking to the playground.
+- [docs/showcase/index.html](docs/showcase/index.html): Interactive `[EN | 中文]` browser playground (Lab 1 & Lab 2) and closed-loop evidence trace on `SYNTH-ADAPTER-PLATE-01`.
+- [docs/architecture.md](docs/architecture.md): Public governance spine architecture and `CoreEnginePort` boundary.
+- [docs/verification_and_limits.md](docs/verification_and_limits.md): Single source of truth for verification layers, disclosure checks, and engineering limits.
+- [docs/adr/01-source-derived-spine-and-ports.md](docs/adr/01-source-derived-spine-and-ports.md) through [docs/adr/06-schema-state-and-verification.md](docs/adr/06-schema-state-and-verification.md): Six Architecture Decision Records.
+- [LICENSE](LICENSE): Official `MIT + NO CLAUDE License (MITNC-1.0)` (`SPDX-License-Identifier: LicenseRef-MITNC-1.0`).
+- [NOTICE.md](NOTICE.md): Explicit exclusion of private CAD modeling, intake, readback, and rendering engines.
+
+## License & Honest Engineering Scope
+
+- **Source-Available License (`MITNC-1.0`)**: Distributed under the `MIT + NO CLAUDE License (MITNC-1.0)` (`LicenseRef-MITNC-1.0`), which is a **source-available** license (not an OSI-approved open-source license), granting MIT-level rights to all non-excluded parties while reserving all rights against Anthropic, PBC and Claude Excluded Parties.
+- **Private Core Excluded**: As stated in `NOTICE.md`, private OCCT B-Rep modeling, calibrated PDF/DXF drawing intake, independent STEP/DXF/PDF readback, and deterministic Z-buffer rendering are **not** included in this public repository.
+- **Synthetic & Offline Boundaries**: Visual drawings and replay fixtures are synthetic benchmark artifacts (`SYNTH-ADAPTER-PLATE-01`, `180 × 120 × 12 mm`). All 5 safety switches (`verified_truth`, `engineering_approval`, `can_enter_p2`, `production_approved`, `manufacturing_release`) remain permanently `false`, and all `72/72` shop-floor acceptance items in `contracts/acceptance-checklist-72.json` remain `NOT_RUN`.

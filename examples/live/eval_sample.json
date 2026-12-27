@@ -1,0 +1,29 @@
+{
+  "candidates": {
+    "C01": {
+      "gates": {"G1": "PASS_CONCEPT", "G2": "PASS_CONCEPT", "G3": "PASS_CONCEPT", "G4": "PASS_CONCEPT"},
+      "cells": {
+        "C1": {"point": 5}, "C2": {"point": 5}, "C3": {"point": 5},
+        "C4": {"point": 4}, "C5": {"point": 3}, "C6": {"point": 4}, "C7": {"point": 4}
+      }
+    },
+    "C02": {
+      "gates": {"G1": "PASS_CONCEPT", "G2": "PASS_CONCEPT", "G3": "PASS_CONCEPT", "G4": "PASS_CONCEPT"},
+      "cells": {
+        "C1": {"point": 4}, "C2": {"point": 4}, "C3": {"point": 4},
+        "C4": {"point": 5}, "C5": {"point": 4}, "C6": {"point": 5}, "C7": {"point": 3}
+      }
+    },
+    "C04": {
+      "gates": {"G1": "PASS_CONCEPT", "G2": "FAIL", "G3": "FAIL", "G4": "PASS_CONCEPT"},
+      "cells": {
+        "C1": {"point": 5}, "C2": {"point": 5}, "C3": {"point": 5},
+        "C4": {"point": 5}, "C5": {"point": 5}, "C6": {"point": 5}, "C7": {"point": 5}
+      }
+    }
+  },
+  "pairs": [
+    {"left": "C01", "right": "C02", "verdict": "LEFT"}
+  ],
+  "claimed_champion": "C01"
+}

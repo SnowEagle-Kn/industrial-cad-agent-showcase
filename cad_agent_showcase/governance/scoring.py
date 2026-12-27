@@ -244,28 +244,24 @@ def perturb(candidates):
     base_weights = [WEIGHTS[c] for c in CRITERIA]
     base_total = sum(base_weights)
 
-    def totals(factors):
-        raw = [weight * factor for weight, factor in zip(base_weights, factors)]
-        scale = base_total / sum(raw)
-        out = {}
-        for candidate_id in ids:
-            points = candidates[candidate_id]
-            out[candidate_id] = sum(
-                raw[i] * scale * points[CRITERIA[i]] / 5.0 for i in range(7))
-        return out
+    def exact_nums(int_factors):
+        return {
+            cid: sum(base_weights[i] * int_factors[i] * candidates[cid][CRITERIA[i]] for i in range(7))
+            for cid in ids
+        }
 
-    base = totals((1.0,) * 7)
+    base = exact_nums((5,) * 7)
     ranking = sorted(ids, key=lambda item: (-base[item], item))
     base_leader, base_runner = ranking[0], ranking[1]
     flips = 0
     max_shift = 0.0
     seen = {}
-    for factors in itertools.product(FACTORS, repeat=7):
-        raw = tuple(weight * factor for weight, factor in zip(base_weights, factors))
+    for int_factors in itertools.product((4, 6), repeat=7):
+        raw = tuple(weight * (f / 5.0) for weight, f in zip(base_weights, int_factors))
         normalized = tuple(round(item / sum(raw), 10) for item in raw)
         seen.setdefault(normalized, 0)
         seen[normalized] += 1
-        current = totals(factors)
+        current = exact_nums(int_factors)
         order = sorted(ids, key=lambda item: (-current[item], item))
         if order[0] != base_leader or order[1] != base_runner:
             flips += 1

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="WishCAD (SnowEagle-Kn/industrial-cad-agent-showcase, v0.4.0): MITNC-1.0 (MIT + NO CLAUDE) source-available industrial CAD agent governance & geometry-gate showcase, strict-CSP playground, and synthetic evidence.">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>WishCAD — Industrial CAD Agent Governance &amp; Geometry-Gate Showcase (v0.4.0)</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --paper: light-dark(#fff,#181a1c);
+    --ink: light-dark(#22272b,#f0f1f2);
+    --muted: light-dark(#555e64,#b7bec3);
+    --line: light-dark(#dce1e3,#383d41);
+    --soft: light-dark(#f4f6f6,#232729);
+    --teal: light-dark(#146454,#8dd6bc);
+    --teal-wash: light-dark(#eef7f3,#1c302a);
+    --coral: light-dark(#a43827,#f6a28d);
+    --coral-wash: light-dark(#faf1ed,#302520);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    color: var(--ink);
+    background: var(--paper);
+    font: 15px/1.65 "Segoe UI","Microsoft YaHei",Arial,sans-serif;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 32px 24px 48px; }
+  h1 { margin: 0; font-size: clamp(26px, 4vw, 40px); line-height: 1.15; }
+  .sub { margin: 10px 0 0; color: var(--teal); font-weight: 600; }
+  .lead { margin: 14px 0 0; max-width: 78ch; color: var(--muted); }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin: 22px 0; }
+  .cta-primary, .cta-secondary {
+    display: inline-block; padding: 10px 18px; border-radius: 5px;
+    text-decoration: none; font-weight: 600; font-size: 14px;
+  }
+  .cta-primary { background: var(--teal); color: var(--paper); }
+  .cta-secondary { border: 1px solid var(--line); color: var(--ink); background: var(--soft); }
+  .hero { border: 1px solid var(--line); border-radius: 6px; padding: 10px; background: var(--soft); }
+  .hero img { display: block; width: 100%; height: auto; border-radius: 4px; background: #fff; }
+  .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 20px; }
+  .card { border: 1px solid var(--line); border-radius: 5px; padding: 14px 16px; }
+  .card-pos { background: var(--teal-wash); }
+  .card-neg { background: var(--coral-wash); }
+  .card h2 { margin: 0 0 6px; font-size: 16px; }
+  .card p { margin: 0; font-size: 14px; }
+  footer { margin-top: 28px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+  footer a { color: inherit; }
+  @media (max-width: 640px) { .cards { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <h1>WishCAD</h1>
+    <p class="sub">Industrial CAD Agent Governance &amp; Geometry-Gate Showcase (v0.4.0) · Strict-CSP Playground &amp; Synthetic Closed-Loop Evidence</p>
+    <p class="lead">Explore the zero-backend browser playground for 128-vertex sensitivity, four-state parameter gating, and 2D synthetic plate collision checks—paired with full benchmark trace evidence on <code>SYNTH-ADAPTER-PLATE-01</code>.</p>
+    <div class="cta-row">
+      <a class="cta-primary" href="./showcase/index.html">Open Interactive Showcase &amp; Playground →</a>
+      <a class="cta-secondary" href="./architecture.md">Architecture</a>
+      <a class="cta-secondary" href="./verification_and_limits.md">Verification &amp; Limits</a>
+      <a class="cta-secondary" href="https://github.com/SnowEagle-Kn/industrial-cad-agent-showcase">GitHub Repository</a>
+    </div>
+    <figure class="hero">
+      <img width="1920" height="680" src="showcase/media/hero-closed-loop-overview.png" alt="Closed-loop overview of SYNTH-ADAPTER-PLATE-01 across 3D seven-state concept render, five-seat evaluation, single-fault gate refusals, and OCCT four-view engineering drawing">
+    </figure>
+    <section class="cards" aria-label="Scope boundary">
+      <div class="card card-pos">
+        <h2>Public Governance Spine (MITNC-1.0 · Source-Available)</h2>
+        <p>Zero-dependency Python 3.12+ state machine, blind evaluation, <code>eval-live</code> / <code>gate-live</code> local compute, 12 JSON Schemas, and strict-CSP interactive labs with <code>EN | 中文</code> toggle.</p>
+      </div>
+      <div class="card card-neg">
+        <h2>Private CAD Core Excluded · Not for Manufacturing</h2>
+        <p>OCCT B-Rep modeling, calibrated drawing intake, and measured readback stay outside this repository. All 72 acceptance checklist items stay <code>NOT_RUN</code> and <code>production_approved=false</code>.</p>
+      </div>
+    </section>
+    <footer>
+      <span>Industrial CAD Agent Showcase (v0.4.0)</span>
+      <span><a href="https://github.com/SnowEagle-Kn/industrial-cad-agent-showcase/blob/main/LICENSE">MITNC-1.0 (MIT + NO CLAUDE)</a> · <a href="https://github.com/SnowEagle-Kn/industrial-cad-agent-showcase/blob/main/NOTICE.md">NOTICE.md</a></span>
+    </footer>
+  </main>
+</body>
+</html>

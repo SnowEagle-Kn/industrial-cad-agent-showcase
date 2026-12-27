@@ -1,0 +1,30 @@
+{
+  "g1_decision": "PROVIDED",
+  "g1_items": [
+    {"id": "outer_profile", "provided": true, "value": "180x120mm chamfered adapter plate"},
+    {"id": "thickness", "provided": true, "value": 12.0, "unit": "mm"},
+    {"id": "mounting_holes", "provided": true, "value": "center bore D28 + twin 48mm closed slots"},
+    {"id": "inner_rings", "provided": true, "value": "none"}
+  ],
+  "parameters": [
+    {"name": "plate_width", "state": "measured", "value": 180.0, "required": true},
+    {"name": "plate_height", "state": "measured", "value": 120.0, "required": true},
+    {"name": "thickness", "state": "measured", "value": 12.0, "required": true},
+    {"name": "half_thickness", "state": "derived", "formula": "thickness / 2", "required": true},
+    {"name": "chamfer", "state": "measured", "value": 20.0, "required": true}
+  ],
+  "geometry_2d": {
+    "plate": {
+      "width_mm": 180.0,
+      "height_mm": 120.0,
+      "chamfer_mm": 20.0,
+      "min_edge_clearance_mm": 2.0,
+      "min_wall_mm": 2.0
+    },
+    "cuts": [
+      {"id": "center_bore", "kind": "hole", "x": 90.0, "y": 60.0, "diameter_mm": 28.0},
+      {"id": "left_slot", "kind": "slot", "x1": 30.0, "y1": 36.0, "x2": 30.0, "y2": 84.0, "width_mm": 12.0},
+      {"id": "right_slot", "kind": "slot", "x1": 150.0, "y1": 36.0, "x2": 150.0, "y2": 84.0, "width_mm": 12.0}
+    ]
+  }
+}

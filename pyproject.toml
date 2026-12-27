@@ -4,12 +4,12 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "cad-agent-showcase"
-version = "0.2.0"
-description = "Source showcase for industrial CAD agent governance and fixed-fixture replay"
+version = "0.4.0"
+description = "Source-available deterministic governance spine, live governance CLI, and fixed-fixture replay for industrial CAD agents"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = []
-license = {text = "source-display-no-open-source-license - see LICENSE (rights reserved subject to law, applicable platform terms and other explicit agreements)"}
+license = {text = "LicenseRef-MITNC-1.0 (MIT + NO CLAUDE) - see LICENSE"}
 
 [tool.setuptools.packages.find]
 include = ["cad_agent_showcase*"]

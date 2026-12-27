@@ -1,42 +1,39 @@
 # Architecture
 
-The public repository presents the governance, orchestration, and contracts derived from an 82-module, 30,588-line local industrial CAD system. Its roughly 5,000-line public spine executes control flow on fixed synthetic inputs. The local implementation contains a concept frontend, a parameter bridge with seven evidence states, and a drawing backend.
+`industrial-cad-agent-showcase` (`v0.4.0`) presents the public source-available `MITNC-1.0` (`MIT + NO CLAUDE`) governance spine, orchestration contracts, deterministic replay harness, and clean-room local governance compute layer derived from a dual-entry industrial CAD workflow. The private B-Rep modeling, calibrated drawing intake, measured readback, and rendering core remain physically isolated outside this repository.
 
 ## Two entries, one workflow
 
 ```text
 Concept brief  → shared facts → five candidates → blind review → selected concept
 Drawing source → object record → supported conditions and unknowns → review
-Both paths     → supplement → current revision → confirmation → replay delivery
+Both paths     → supplement → current revision → confirmation → gated delivery
 ```
 
-The public drawing route reads the declared fixture and its associated records. The concept route uses fixed candidates and pre-generated views. Both identify unknowns explicitly and bind deliverables to the current input and confirmation. G1 checks engineering data before handover toward development drawing work. G2 requires a separate, revision-bound authorization event for the next gated step. The replay exercises these decisions using synthetic evidence. [Dual-entry skill](../skills/dual-input-cad-skill/SKILL.md) · [Concept workflow skill](../skills/wish-cad-frontend/SKILL.md)
+The concept route separates five design seats from a blind judge via neutral evidence projection and 128-vertex weight sensitivity. The drawing route tracks supported entities alongside explicit unknowns and binds confirmations to the exact input revision. G1 checks minimum engineering data before handover; G2 requires an independent, revision-bound authorization event.
 
 ## Modules
 
 | Layer | Responsibility | Public entry points |
 |---|---|---|
 | Tier B · Source-derived governance | 25-state transitions, v1.1 blind projection and neutral evidence, seven-criteria interval scoring with 128 shared weight vertices, revision-bound invalidation | [State machine](../cad_agent_showcase/governance/state_machine.py), [anonymizer](../cad_agent_showcase/governance/anonymize.py), [scoring](../cad_agent_showcase/governance/scoring.py), [confirmation](../cad_agent_showcase/governance/confirm.py) |
+| Tier B2 · Clean-room live governance | Four-state parameter readiness gate with bounded finite-domain AST evaluator (`<= 1e12`), and 2D Euclidean plate/hole/slot clearance probe | [Parameter bridge](../cad_agent_showcase/governance/parameter_bridge.py), [2D geometry probe](../cad_agent_showcase/governance/geometry_probe_2d.py), [Live CLI](../cad_agent_showcase/cli.py) |
 | Tier B · Contracts | 12 Draft 2020-12 schemas, one runtime policy for carrier/projection rules, a 72-item checklist kept at `NOT_RUN` and checklist coverage verification | [Contracts](../contracts/), [runtime validation](../cad_agent_showcase/governance/schema_runtime.py), [checklist verifier](../contracts/verify_checklist.py) |
 | Tier C · Orchestration | Gates, blind evaluation handoff, lifecycle bindings, and the delivery-bundle contract | [Gates](../cad_agent_showcase/orchestration/gating.py), [handoff](../cad_agent_showcase/orchestration/session_handoff.py), [lifecycle](../cad_agent_showcase/orchestration/lifecycle.py), [delivery](../cad_agent_showcase/orchestration/delivery_bundle.py) |
-| Tier C · Boundary and replay | Seven capability operations, an explicit refusal contract, and a replay engine limited to digest-checked synthetic fixtures | [Port](../cad_agent_showcase/ports/core_engine.py), [replay adapter](../cad_agent_showcase/engines/replay_stub.py), [CLI](../cad_agent_showcase/cli.py) |
-| Tier A · Private industrial core | Calibrated PDF/DXF source intake, engineering reasoning and parameter mapping, OCCT B-Rep construction and measurement, native drawing generation, independent readback, and scene rendering | Capability names and bounded development examples in the [public showcase](showcase/index.html) |
+| Tier C · Boundary, replay &amp; playground | Seven capability operations, explicit refusal contract, digest-checked replay adapter, and strict-CSP browser playground (`<= 1e-9` JS/Python parity) | [Port](../cad_agent_showcase/ports/core_engine.py), [replay adapter](../cad_agent_showcase/engines/replay_stub.py), [Showcase](showcase/index.html) |
+| Tier A · Private industrial core (excluded) | Calibrated PDF/DXF source intake, full 7-state parameter mapping, OCCT B-Rep construction and measurement, native drawing generation, independent readback, and scene rendering | Documented via capability boundary and synthetic provenance in [Showcase](showcase/index.html) and [Verification &amp; Limits](verification_and_limits.md) |
 
-## Confirmation binding
+## Live governance vs. replay contract
 
-A confirmation identifies a task, entry and revision with digests for the input, parameter evidence, assumptions, selected candidate, and delivery specification as applicable. Record timestamps separately from the content that determines validity. A material change creates a new revision and invalidates affected confirmations and downstream artifacts. A matching digest establishes byte or content identity at that boundary. Simulated evidence stays marked `replay_simulated`. [Revision and handoff decision](adr/05-revision-binding-and-handoff.md)
+1. **Mode-Engine-Evidence isolation**: `cad_agent_showcase/contracts.py` enforces an exact allowlist of `(mode, engine, evidence_type)` triples:
+   - `("replay", "ReplayEngine", "replay")` for `demo * --replay` and `verify-boundary`;
+   - `("live_governance", "GovernanceEngine", "local_compute")` for `eval-live` and `gate-live`.
+2. **Clean-room synthetic 2D boundary**: `gate-live` evaluates G1 minimum data, four-state parameters (`measured`/`derived`/`assumed`/`undefined`), and 2D Euclidean clearances on user-supplied JSON (max 256 KB, finite bounded numbers). It reports explicit per-stage statuses (`PASS`/`REJECTED`/`NOT_RUN`/`SKIPPED`) and never claims 3D B-Rep validation or manufacturing readiness.
+3. **Replay contract**: The replay engine accepts only declared synthetic fixture IDs and expected digests. Unsupported replay inputs return `UNSUPPORTED_REPLAY_INPUT`; private capability probes return `CORE_CAPABILITY_HIDDEN_IN_PUBLIC_REPO`.
+4. **Confirmation binding**: A confirmation binds task, entry, and revision digests separately from timestamps. Material changes create a new revision and invalidate stale approvals. Outbox, send, consume, and ACK remain separate evidence boundaries. See [ADR 05](adr/05-revision-binding-and-handoff.md) and [ADR 04](adr/04-independent-readback.md).
 
-## Replay contract
+## Package layout and safety invariants
 
-1. The replay engine accepts the declared synthetic fixture IDs and expected digests. Unsupported replay inputs are refused with `UNSUPPORTED_REPLAY_INPUT`. Requests for private capabilities are refused with `CORE_CAPABILITY_HIDDEN_IN_PUBLIC_REPO`. Both are CLI exit `1` when returned as the command result.
-2. The v1.1 handoff writes neutral references for allowed evidence. A map shared with the judging context exposes only the neutral identifiers and readable artifacts. Source mapping stays private. The media-location port handles binary format boundaries.
-3. The delivery manifest binds files and their bytes to the replay revision. A successful readback can establish fixture and byte consistency. Engineering readback of CAD geometry and drawing semantics requires the private capabilities and engineering evidence described in [ADR 04](adr/04-independent-readback.md).
-4. Outbox creation, transport send, consumer validation and ACK are separate. The public evaluation is a local replay of those roles. A live host receipt, fresh host context and actual user decision require evidence from that host.
+Run `python -m cad_agent_showcase` from the repository root. See [README](../README.md) for quick-start commands and [Verification &amp; Limits](verification_and_limits.md) for the complete verification matrix and scope limits.
 
-The seven-operation [core port](../cad_agent_showcase/ports/core_engine.py) covers drawing inspection, a cognition gate, the parameter bridge, B-Rep construction and measurement, concept rendering, sheet output and verification, and binary evidence inspection. The public adapter has no live implementation for arbitrary inputs.
-
-## Package layout
-
-Run `python -m cad_agent_showcase` from the source root. The [README](../README.md) lists all current commands. The original concept, drawing and confirmation-mutation replay commands and [demo wrappers](../demo/) remain available. The scope of the historical [v0.1.0 replay](https://github.com/SnowEagle-Kn/industrial-cad-agent-showcase/releases/tag/v0.1.0) is bound to that release.
-
-A local run, a CI result, a delivery receipt, and engineering approval require their own evidence. All 72 engineering acceptance items are `NOT_RUN` in this repository. Public runs retain all four engineering approval and readiness flags as `false`.
+All 72 engineering acceptance items remain `NOT_RUN`, and all five safety switches (`verified_truth`, `engineering_approval`, `can_enter_p2`, `production_approved`, `manufacturing_release`) remain permanently `false`.
