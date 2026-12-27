@@ -1,5 +1,26 @@
+* text=auto eol=lf
+LICENSE text eol=lf
+llms.txt text eol=lf
+*.py text eol=lf
+*.js text eol=lf
+*.html text eol=lf
+*.css text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.toml text eol=lf
+*.txt text eol=lf
+*.svg text eol=lf
+*.dxf text eol=lf
 fixtures/drawing_to_deliverable/*.dxf text eol=lf
 fixtures/**/*.json text eol=lf
 examples/**/*.svg text eol=lf
-fixtures/delivery/booklet.pdf binary
 docs/showcase/index.html text eol=lf
+fixtures/delivery/booklet.pdf binary
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.ico binary
